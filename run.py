@@ -4,8 +4,8 @@
 Usage:
     python run.py <day> new       create solution + empty input files from the template
     python run.py <day> test      run both stars against inputs/testdata_<day>.txt
-    python run.py <day> first     run star 1 against inputs/day<day>_first.txt
-    python run.py <day> second    run star 2 against inputs/day<day>_second.txt
+    python run.py <day> first     run star 1 against inputs/input_<day>.txt
+    python run.py <day> second    run star 2 against inputs/input_<day>.txt
     python run.py <day> all       test, then first, then second (the default)
 """
 
@@ -28,9 +28,10 @@ def solution_path(day):
 
 
 def input_path(day, mode):
+    """Test data for "test"; both stars share the one puzzle input."""
     if mode == "test":
         return INPUTS / f"testdata_{day}.txt"
-    return INPUTS / f"day{day}_{mode}.txt"
+    return INPUTS / f"input_{day}.txt"
 
 
 def create_day(day):
@@ -40,7 +41,7 @@ def create_day(day):
     else:
         sol.write_text(TEMPLATE.read_text().format(day=day, year=YEAR))
         print(f"created {sol.relative_to(ROOT)}")
-    for mode in ("test", "first", "second"):
+    for mode in ("test", "first"):
         path = input_path(day, mode)
         if not path.exists():
             path.touch()

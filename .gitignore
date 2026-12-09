@@ -3,5 +3,4 @@ __pycache__/
 .venv/
 
 # Personal puzzle inputs - not to be shared publicly (AoC request)
-inputs/day*_first.txt
-inputs/day*_second.txt
+inputs/input_*.txt
