@@ -19,6 +19,7 @@ python run.py 5 new      # make solutions/day05.py and the two empty input files
 # paste the example into inputs/testdata_5.txt and set TEST_EXPECTED_FIRST in day05.py
 # paste your puzzle input into inputs/input_5.txt
 python run.py 5 test     # both stars against the test data, PASS/FAIL against expected
+python run.py 5 sectest  # only star 2 against the test data
 python run.py 5 first    # star 1 against the real input
 python run.py 5 second   # star 2 against the real input
 python run.py 5          # all of the above; stops if the test data fails

@@ -6,6 +6,7 @@ Usage:
     python run.py <day> test      run both stars against inputs/testdata_<day>.txt
     python run.py <day> first     run star 1 against inputs/input_<day>.txt
     python run.py <day> second    run star 2 against inputs/input_<day>.txt
+    python run.py <day> sectest   run star 2 against inputs/testdata_<day>.txt
     python run.py <day> all       test, then first, then second (the default)
 """
 
@@ -29,7 +30,7 @@ def solution_path(day):
 
 def input_path(day, mode):
     """Test data for "test"; both stars share the one puzzle input."""
-    if mode == "test":
+    if mode == "test" or mode == "sectest":
         return INPUTS / f"testdata_{day}.txt"
     return INPUTS / f"input_{day}.txt"
 
@@ -72,13 +73,13 @@ def timed(func, text):
     return answer, (time.perf_counter() - start) * 1000
 
 
-def run_test(module, day):
+def run_test(module, day, stars=("first", "second")):
     print(f"Day {day} - test data")
     text = read_input(day, "test")
     if text is None:
         return True
     ok = True
-    for star in ("first", "second"):
+    for star in stars:
         answer, ms = timed(getattr(module, f"solve_{star}"), text)
         expected = getattr(module, f"TEST_EXPECTED_{star.upper()}", None)
         if expected is None:
@@ -106,7 +107,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("day", type=int, choices=range(1, 26), metavar="day")
     parser.add_argument("mode", nargs="?", default="all",
-                        choices=["new", "test", "first", "second", "all"])
+                        choices=["new", "test", "sectest", "first", "second", "all"])
     args = parser.parse_args()
 
     if args.mode == "new":
@@ -116,6 +117,8 @@ def main():
     module = load_solution(args.day)
     if args.mode == "test":
         sys.exit(0 if run_test(module, args.day) else 1)
+    if args.mode == "sectest":
+        sys.exit(0 if run_test(module, args.day, stars=("second",)) else 1)
     if args.mode in ("first", "second"):
         run_star(module, args.day, args.mode)
         return
